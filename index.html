@@ -92,24 +92,11 @@ document.addEventListener('change',e=>{const t=e.target.closest('textarea[data-d
 function message(){const ok=[],ch=[],nt=[],todo=[];
  P.forEach(p=>{const v=R[p.date]||{};const c=(v.comment||'').trim();const lab=`${fd(p.date)} (${p.title})`;
   if(v.verdict==='ok'){ok.push(fd(p.date));if(c)nt.push(`• ${lab}: ${c}`)}else if(v.verdict==='change')ch.push(`• ${lab}: ${c||'change wanted'}`);else{todo.push(fd(p.date));if(c)nt.push(`• ${lab}: ${c}`)}});
- let m='Feed plan review (Dec 8 to Jan 6)
-';
- if(ch.length)m+=`
-Changes (${ch.length}):
-${ch.join('
-')}
-`;
- if(nt.length)m+=`
-Notes:
-${nt.join('
-')}
-`;
- if(ok.length)m+=`
-Approved (${ok.length}): ${ok.join(', ')}
-`;
- if(todo.length)m+=`
-Not reviewed yet (${todo.length}): ${todo.join(', ')}
-`;
+ let m='Feed plan review (Dec 8 to Jan 6)\n';
+ if(ch.length)m+=`\nChanges (${ch.length}):\n${ch.join('\n')}\n`;
+ if(nt.length)m+=`\nNotes:\n${nt.join('\n')}\n`;
+ if(ok.length)m+=`\nApproved (${ok.length}): ${ok.join(', ')}\n`;
+ if(todo.length)m+=`\nNot reviewed yet (${todo.length}): ${todo.join(', ')}\n`;
  return m}
 document.getElementById('send').addEventListener('click',()=>{const n=P.filter(p=>(R[p.date]||{}).verdict).length;
  if(n<P.length&&!confirm(`You have reviewed ${n} of ${P.length} posts. Send what you have so far?`))return;
